@@ -24,11 +24,34 @@ app.post('/usuarios',(req, res)=>{
 
 //STATUS 400 ERRO DO CLIENTE
 app.post('/login', (req, res)=>{
+
+    const { email, senha } = req.body;
+
+    if(!email || !senha){
+
+        return res.status(400).json({
+            erro: "E-mail e senha são obrigatórios."
+        });
+    }
+    res.status(200).json({
+        mensagem: 'Login realizado'
+    })
    
 });
 
 //401 AUTORIZACAO
 app.get('/perfil', (req, res)=>{
+
+    const token = req.headers.authorization;
+
+    if(!token){
+        return res.status(401).json({
+            erro: 'Token não informado.'
+        });
+    }
+    res.status(200).json({
+        mensagem: 'Perfil acessado.'
+    });
     
 });
 
@@ -62,5 +85,5 @@ app.post('/cadastro', (req, res)=>{
 
 
 app.listen(port, ()=>{
-    console.log(`Servidor rodando em htpp://localhost:${port}`);
+    console.log(`Servidor rodando em http://localhost:${port}`);
 })
